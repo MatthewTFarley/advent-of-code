@@ -1,0 +1,11 @@
+{
+  "name": "Rust",
+  "aliases": ["rs"],
+  "extension": "rs",
+  "index": {
+    "file": "solutions.rs",
+    "entry": "#[path = \"../../{year}/{day}/{solution}\"]\nmod day_{year}_{day};"
+  },
+  "build": ["cargo", "build", "--release", "--quiet"],
+  "run": ["target/release/harness", "{part}"]
+}

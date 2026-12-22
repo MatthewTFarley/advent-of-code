@@ -1,0 +1,15 @@
+// {{title}}
+// {{url}}
+package main
+
+import aoc "advent-of-code/languages/go"
+
+func partOne(input string) any {
+	return nil
+}
+
+func partTwo(input string) any {
+	return nil
+}
+
+func main() { aoc.Solve(partOne, partTwo) }

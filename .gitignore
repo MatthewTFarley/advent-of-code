@@ -1,2 +1,7 @@
-**/input.txt
-node_modules
+# Advent of Code asks that puzzles and inputs stay out of repositories.
+puzzle/
+
+.aoc/
+node_modules/
+target/
+__pycache__/

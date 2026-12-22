@@ -1,0 +1,6 @@
+{
+  "name": "Ruby",
+  "aliases": ["rb"],
+  "extension": "rb",
+  "run": ["ruby", "-W0", "{kit}/harness.rb", "{part}", "{solution}"]
+}

@@ -11,5 +11,5 @@ end
 private
 
 def file
-  @file ||= File.read("#{__dir__}/input.txt").gsub('+', '/')
+  @file ||= File.read(INPUT_PATH).gsub('+', '/')
 end

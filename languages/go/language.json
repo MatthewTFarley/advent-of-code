@@ -1,0 +1,7 @@
+{
+  "name": "Go",
+  "aliases": ["golang"],
+  "extension": "go",
+  "build": ["go", "build", "-o", "{binary}", "{solution}"],
+  "run": ["{binary}", "{part}"]
+}

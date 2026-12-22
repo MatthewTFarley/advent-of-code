@@ -1,0 +1,6 @@
+{
+  "name": "Python",
+  "aliases": ["py"],
+  "extension": "py",
+  "run": ["python3", "{kit}/harness.py", "{part}", "{solution}"]
+}

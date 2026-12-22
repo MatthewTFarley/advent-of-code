@@ -15,5 +15,5 @@ end
 private
 
 def file
-  @file ||= File.read("#{__dir__}/input.txt").gsub('+', '/').gsub('*', '-')
+  @file ||= File.read(INPUT_PATH).gsub('+', '/').gsub('*', '-')
 end

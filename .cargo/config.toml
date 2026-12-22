@@ -1,0 +1,3 @@
+# Gives editors something to compile. The aoc command names the real solution.
+[env]
+AOC_SOLUTION = "template.rs.txt"

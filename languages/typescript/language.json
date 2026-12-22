@@ -1,0 +1,6 @@
+{
+  "name": "TypeScript",
+  "aliases": ["ts"],
+  "extension": "ts",
+  "run": ["node", "{kit}/harness.ts", "{part}", "{solution}"]
+}

@@ -1,0 +1,11 @@
+// {{title}}
+// {{url}}
+use crate::helpers::{blocks, grid, integers, lines};
+
+pub fn part_one(input: &str) -> Option<i64> {
+    None
+}
+
+pub fn part_two(input: &str) -> Option<i64> {
+    None
+}

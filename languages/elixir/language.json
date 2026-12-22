@@ -1,0 +1,6 @@
+{
+  "name": "Elixir",
+  "aliases": ["ex"],
+  "extension": "ex",
+  "run": ["elixir", "{kit}/harness.exs", "{part}", "{solution}"]
+}
