@@ -19,6 +19,7 @@ export type Verdict =
   | { kind: "wrong"; hint?: "high" | "low"; wait: number }
   | { kind: "early"; wait: number }
   | { kind: "done" }
+  | { kind: "ignored" }
   | { kind: "unknown"; message: string };
 
 const ARTICLE = /<article[^>]*>([\s\S]*?)<\/article>/g;
@@ -67,6 +68,7 @@ export function parseVerdict(html: string): Verdict {
     };
   }
   if (/solving the right level/i.test(message)) return { kind: "done" };
+  if (/^-+ Day \d+:/.test(message)) return { kind: "ignored" };
   return { kind: "unknown", message };
 }
 

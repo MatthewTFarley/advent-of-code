@@ -141,6 +141,16 @@ async function send(day: Day, part: Part, answer: string): Promise<void> {
         ),
       );
       return get(day, { refresh: true });
+    case "ignored":
+      await get(day, { refresh: true });
+      if (day.progress.answers[part] === answer) {
+        say(`${gold("★".repeat(day.stars))} ${bold("That's right!")}`);
+        return;
+      }
+      throw new Problem(
+        "The site showed the puzzle again instead of a verdict, so the " +
+          "answer probably didn't count. Check the puzzle's page.",
+      );
     case "unknown":
       throw new Problem(`The site said: ${verdict.message.slice(0, 200)}`);
   }

@@ -184,6 +184,26 @@ test("part two uses its own sample, and real answers are checked", async () => {
   assert.match(ran.output, /✓ typescript +part 1 +\d+ ms +60\n/);
 });
 
+test("unusual replies to an answer are understood", async () => {
+  const progress = file("2022/05/puzzle/progress.json");
+  await aoc("new", "2022/5", "--lang", "py");
+  const submit = (style: typeof site.replies.style, answer = "60") => {
+    site.replies.style = style;
+    writeFileSync(progress, '{ "answers": {}, "guesses": [] }');
+    return aoc("submit", "2022/5", "1", "-a", answer, "--yes");
+  };
+  assert.match((await submit("bare")).output, /That's right!/);
+  assert.match((await submit("redirect")).output, /That's right!/);
+  const broken = await submit("broken");
+  assert.equal(broken.code, 1);
+  assert.match(broken.output, /answered 400/);
+  assert.doesNotMatch(broken.output, /aoc login/);
+  const ignored = await submit("ignored", "61");
+  assert.equal(ignored.code, 1);
+  assert.match(ignored.output, /puzzle again instead of a verdict/);
+  site.replies.style = "page";
+});
+
 test("next resumes at the first day without both stars", async () => {
   const { output } = await aoc("next", "2022", "--lang", "py");
   assert.match(output, /2022\/02/);

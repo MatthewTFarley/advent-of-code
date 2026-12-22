@@ -48,6 +48,10 @@ export const SESSION = "0123456789abcdef0123456789abcdef";
 export async function startSite() {
   const requests: string[] = [];
   let stars = 0;
+  /** How the site replies to an answer: directly, or in some other way. */
+  const replies = {
+    style: "page" as "page" | "bare" | "redirect" | "broken" | "ignored",
+  };
 
   const server = createServer((request, response) => {
     let body = "";
@@ -61,7 +65,24 @@ export async function startSite() {
       if (request.url?.endsWith("/input")) {
         return isKnown ? reply(INPUT) : reply("Please log in", 400);
       }
+      if (request.url === "/result") {
+        return reply(verdictPage("That's the right answer!"));
+      }
       if (request.url?.endsWith("/answer")) {
+        // A form labelled in any other way is ignored.
+        const type = request.headers["content-type"];
+        const isForm = type === "application/x-www-form-urlencoded";
+        if (replies.style === "ignored" || !isForm) {
+          const location = request.url.replace(/\/answer$/, "");
+          return response.writeHead(302, { location }).end();
+        }
+        if (replies.style === "broken") return reply("Bad form", 400);
+        if (replies.style === "redirect") {
+          return response.writeHead(303, { location: "/result" }).end();
+        }
+        if (replies.style === "bare") {
+          return reply("<article><p>That's the right answer!</p></article>");
+        }
         const form = new URLSearchParams(body);
         const right = { 1: "60", 2: "6000" }[Number(form.get("level"))];
         if (form.get("answer") !== right) {
@@ -83,6 +104,7 @@ export async function startSite() {
   const { port } = server.address() as AddressInfo;
   return {
     requests,
+    replies,
     url: `http://127.0.0.1:${port}`,
     stop: () => server.close(),
   };
