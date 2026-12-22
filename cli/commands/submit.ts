@@ -62,8 +62,14 @@ async function compute(
   return [...answers][0];
 }
 
-/** Refuses guesses that are already known to be wrong, or too soon. */
+/** What a calculation gone wrong looks like, in one language or another. */
+const NOT_AN_ANSWER = /^(|nan|undefined|null|none|nil|[+-]?inf(inity)?)$/i;
+
+/** Refuses guesses that are no answer, known to be wrong, or too soon. */
 function checkGuess(day: Day, part: Part, answer: string): void {
+  if (NOT_AN_ANSWER.test(answer.trim())) {
+    throw new Problem(`"${answer}" isn't an answer, so it wasn't sent.`);
+  }
   const { guesses, waitUntil = 0 } = day.progress;
   for (const guess of guesses.filter((past) => past.part === part)) {
     if (guess.answer === answer) {

@@ -139,6 +139,17 @@ test("rust days are listed for editors", () => {
   );
 });
 
+test("values that aren't answers are never sent", async () => {
+  const sent = site.requests.length;
+  for (const answer of ["", " ", "NaN", "undefined", "None", "-Infinity"]) {
+    const args = ["submit", "2022/1", "1", `--answer=${answer}`, "--yes"];
+    const { code, output } = await aoc(...args);
+    assert.equal(code, 1, answer);
+    assert.match(output, /isn't an answer/);
+  }
+  assert.equal(site.requests.length, sent);
+});
+
 test("an answer goes from wrong, to refused, to right", async () => {
   const wrong = await aoc("submit", "2022/1", "1", "-a", "99", "--yes");
   assert.equal(wrong.code, 1);
