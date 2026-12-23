@@ -1,19 +1,26 @@
 // 2026 Day 1: Dusty Shed
 // https://adventofcode.com/2026/day/1
-import { blocks, grid, integers, lines } from "#helpers";
+import { integers } from "#helpers";
 
 export function partOne(input: string) {
-  const tally = new Map<number, number>();
-  for (const item of lines(input)) {
-    let count = tally.getOrInsert(Number(item), 1);
-    tally.set(Number(item), ++count);
-  }
-  return Array.from(tally)
+  return Array.from(tally(integers(input)))
     .toSorted(([, aCount], [, bCount]) => bCount - aCount)
     .slice(0, 3)
-    .reduce((acc, [item]) => acc * item, 1);
+    .reduce((acc, [value]) => acc * value, 1);
 }
 
 export function partTwo(input: string) {
-  return undefined;
+  return Array.from(tally(integers(input)))
+    .toSorted(([, aCount], [, bCount]) => aCount - bCount)
+    .slice(0, 3)
+    .reduce((acc, [value]) => acc * value, 1);
+}
+
+function tally(values: number[]) {
+  const tally = new Map<number, number>();
+  for (const value of values) {
+    let count = tally.getOrInsert(value, 1);
+    tally.set(value, ++count);
+  }
+  return tally;
 }
