@@ -52,7 +52,7 @@ def filesystem
           contents = input[i.next..].take_while { |line| line[0] != '$' }
           contents.each do |content|
             size_or_dir, name = content.split(' ')
-            hash.dig(*dirstack)[name] ||= if size_or_dir === 'dir'
+            hash.dig(*dirstack)[name] ||= if size_or_dir == 'dir'
                                             {}
                                           else
                                             size_or_dir.to_i

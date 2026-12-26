@@ -181,18 +181,18 @@ end
 module Input
   class << self
     def raw
-      @@raw ||= IO.readlines(INPUT_PATH, chomp: true).map { |row| row.split('').map(&:to_i) }
+      @raw ||= IO.readlines(INPUT_PATH, chomp: true).map { |row| row.split('').map(&:to_i) }
     end
 
     def nodes
-      @@nodes ||= IO.readlines(INPUT_PATH, chomp: true)
-                    .map.with_index do |row, y|
+      @nodes ||= IO.readlines(INPUT_PATH, chomp: true)
+                   .map.with_index do |row, y|
         row.split('').map.with_index { |cell, x| Node.new(y, x, cell.to_i) }
       end
     end
 
     def five_times
-      @@nodes ||=
+      @nodes =
         5.times.map do |i|
           raw.map do |row|
             row.map do |cell|

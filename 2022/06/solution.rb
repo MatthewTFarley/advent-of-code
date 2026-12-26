@@ -10,7 +10,7 @@ end
 
 def find_start_of_packet(packet_marker_size)
   input.chars.each_cons(packet_marker_size).with_index.find do |chars, _index|
-    chars.uniq.size === packet_marker_size
+    chars.uniq.size == packet_marker_size
   end.last + packet_marker_size
 end
 

@@ -110,10 +110,10 @@ end
 module Input
   class << self
     def starting
-      @@starting ||= IO
-                     .readlines(INPUT_PATH, chomp: true)
-                     .flat_map { |line| line.scan(/Player \d starting position: (\d+)/).first }
-                     .map(&:to_i)
+      @starting ||= IO
+                    .readlines(INPUT_PATH, chomp: true)
+                    .flat_map { |line| line.scan(/Player \d starting position: (\d+)/).first }
+                    .map(&:to_i)
     end
   end
 end

@@ -66,7 +66,7 @@ end
 module Input
   class << self
     def instructions
-      @@instructions ||= IO.readlines(INPUT_PATH, chomp: true).map do |instruction|
+      @instructions ||= IO.readlines(INPUT_PATH, chomp: true).map do |instruction|
         operation, a, b = instruction.split(' ')
         b = b&.match?(/-?\d+/) ? b.to_i : b
         OpenStruct.new(operation: operation, a: a, b: b)

@@ -78,7 +78,7 @@ class Monkey
     self.inspect_count = inspect_count.next
     items
       .shift
-      .then { |item| eval(operation) } # rubocop:disable Lint/UnusedBlockArgument -- eval uses item
+      .then { |item| eval(operation) } # rubocop:disable Security/Eval, Lint/UnusedBlockArgument -- eval uses item
       .then { |applied| worry_decrementer.call(applied) }
       .then { |decreased| [decreased.remainder(divisor).zero? ? a : b, decreased] }
       .then(&block)

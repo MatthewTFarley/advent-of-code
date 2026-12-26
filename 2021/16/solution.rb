@@ -246,11 +246,11 @@ HEX_TO_BINARY_MAP = {
 module Input
   class << self
     def message
-      @@message ||= IO.readlines(INPUT_PATH, chomp: true).first
+      @message ||= IO.readlines(INPUT_PATH, chomp: true).first
     end
 
     def bits
-      @@bits ||= message.chars.map do |char|
+      @bits ||= message.chars.map do |char|
         HEX_TO_BINARY_MAP[char]
       end.join
     end

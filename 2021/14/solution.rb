@@ -63,11 +63,11 @@ end
 module Input
   class << self
     def template
-      @@template ||= IO.readlines(INPUT_PATH, chomp: true).first
+      @template ||= IO.readlines(INPUT_PATH, chomp: true).first
     end
 
     def pairs
-      @@pairs ||=
+      @pairs ||=
         IO
         .read(INPUT_PATH)
         .then { |file| file.scan(/(\w\w) -> (\w)/) }

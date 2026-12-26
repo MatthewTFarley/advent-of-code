@@ -143,7 +143,7 @@ class Cube
 
   attr_accessor :state
 
-  attr_reader :x, :y, :z, :state, :matrix
+  attr_reader :x, :y, :z, :matrix
 
   def initialize(x, y, z, state, matrix)
     @x = x
@@ -194,12 +194,8 @@ class HyperCube < Cube
   attr_reader :x, :y, :z, :w, :state, :matrix
 
   def initialize(x, y, z, w, state, matrix)
-    @x = x
-    @y = y
-    @z = z
+    super(x, y, z, state, matrix)
     @w = w
-    @state = state
-    @matrix = matrix
   end
 
   def coords

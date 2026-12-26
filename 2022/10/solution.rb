@@ -36,7 +36,7 @@ class Renderer
     @screen = +''
   end
 
-  def is_target_cycle?
+  def target_cycle?
     cycle == 20 || ((cycle - 20) % 40).zero?
   end
 
@@ -68,7 +68,7 @@ class Renderer
 
   def execute_cycle
     inc_cycle
-    update_signal_sum if is_target_cycle?
+    update_signal_sum if target_cycle?
   end
 
   def render_cycle

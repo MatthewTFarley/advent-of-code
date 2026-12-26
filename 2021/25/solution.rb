@@ -49,7 +49,7 @@ end
 module Input
   class << self
     def grid
-      @@grid ||= IO.readlines(INPUT_PATH, chomp: true).map do |row|
+      @grid ||= IO.readlines(INPUT_PATH, chomp: true).map do |row|
         row.split('')
       end
     end

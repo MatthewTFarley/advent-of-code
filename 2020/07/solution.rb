@@ -22,7 +22,7 @@ def get_descendants_count_for(color)
   return 0 if rule_children.empty?
 
   rule_children.sum do |child|
-    child_count = child.count
+    child_count = child.cnt
     child_count + child_count * get_descendants_count_for(child.color)
   end
 end
@@ -49,12 +49,12 @@ end
 
 def ancestors_of(color)
   rule_lines.each_with_object([]) do |rule_line, ancestors|
-    ancestors << Rule.extract_color_from(rule_line) if Rule.is_ancestor(rule_line, color)
+    ancestors << Rule.extract_color_from(rule_line) if Rule.ancestor?(rule_line, color)
   end
 end
 
 class Rule
-  RuleChild = Struct.new(:count, :color)
+  RuleChild = Struct.new(:cnt, :color)
 
   class << self
     def split(rl)
@@ -65,7 +65,7 @@ class Rule
       split(rl).first
     end
 
-    def is_ancestor(rl, color)
+    def ancestor?(rl, color)
       /^#{Regexp.quote(color)}/ !~ rl && /#{Regexp.quote(color)}/ =~ rl
     end
   end

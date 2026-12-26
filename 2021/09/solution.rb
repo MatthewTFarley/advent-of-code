@@ -105,7 +105,7 @@ end
 class Input
   class << self
     def grid
-      @@grid ||=
+      @grid ||=
         IO.readlines(INPUT_PATH, chomp: true)
           .map.with_index do |row, y|
           row.split('').map.with_index do |num, x|

@@ -22,17 +22,17 @@ module Input
     PATTERN = /(on|off) x=(-?\d+)..(-?\d+),y=(-?\d+)..(-?\d+),z=(-?\d+)..(-?\d+)/
 
     def instructions
-      @@instructions ||= IO
-                         .readlines(INPUT_PATH, chomp: true)
-                         .map do |line|
-                           state, x1, x2, y1, y2, z1, z2 = line.scan(PATTERN).first
-                           x1, x2, y1, y2, z1, z2 = [x1, x2, y1, y2, z1, z2].map { |n| adjust(n) }
-                           OpenStruct.new(state: state == 'on', x1: x1, x2: x2, y1: y1, y2: y2, z1: z1, z2: z2)
-                         end
+      @instructions ||= IO
+                        .readlines(INPUT_PATH, chomp: true)
+                        .map do |line|
+                          state, x1, x2, y1, y2, z1, z2 = line.scan(PATTERN).first
+                          x1, x2, y1, y2, z1, z2 = [x1, x2, y1, y2, z1, z2].map { |n| adjust(n) }
+                          OpenStruct.new(state: state == 'on', x1: x1, x2: x2, y1: y1, y2: y2, z1: z1, z2: z2)
+                        end
     end
 
     def lowest_value
-      @@lowest_value ||= IO.read(INPUT_PATH).scan(/-?\d+/).min_by(&:to_i).to_i
+      @lowest_value ||= IO.read(INPUT_PATH).scan(/-?\d+/).min_by(&:to_i).to_i
     end
 
     def adjust(n)

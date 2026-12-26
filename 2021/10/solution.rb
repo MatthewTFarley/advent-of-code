@@ -74,8 +74,8 @@ AUTOCOMPLETE_POINT_MAP = {
 class Input
   class << self
     def rows
-      @@rows ||= IO.readlines(INPUT_PATH, chomp: true)
-                   .map { |row| row.split('') }
+      @rows ||= IO.readlines(INPUT_PATH, chomp: true)
+                  .map { |row| row.split('') }
     end
   end
 end

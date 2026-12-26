@@ -1,13 +1,13 @@
 # frozen_string_literal: true
 
 def part_one
-  write_to_memory(get_lines) do |memory, mask, address, value|
+  write_to_memory(lines) do |memory, mask, address, value|
     memory[address] = masked_value(mask, value)
   end.values.sum
 end
 
 def part_two
-  write_to_memory(get_lines) do |memory, mask, address, value|
+  write_to_memory(lines) do |memory, mask, address, value|
     save(memory, value, masked_address(mask, address))
   end.values.sum
 end
@@ -43,7 +43,7 @@ def save(memory, value, address)
   end
 end
 
-def get_lines
+def lines
   IO.readlines(INPUT_PATH, chomp: true)
 end
 

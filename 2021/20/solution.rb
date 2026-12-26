@@ -36,7 +36,7 @@ def enhance(n = 1)
       # If all dark adjacent pixels convert to a light pixel, and vice versa,
       # then update the current light/dark variable to represent the infinte
       # space pixels switching from light to dark or dark to light.
-      if Input.algorithm['000000000'.to_i(2)] === '1' && Input.algorithm['111111111'.to_i(2)] == '0' # 0 and 511
+      if Input.algorithm['000000000'.to_i(2)] == '1' && Input.algorithm['111111111'.to_i(2)] == '0' # 0 and 511
         light_or_dark = INVERT_LIGHT_DARK[light_or_dark]
       end
     end
@@ -57,12 +57,12 @@ ADJACENT = [
 module Input
   class << self
     def algorithm
-      @@algorithm ||= IO.readlines(INPUT_PATH, chomp: true)
-                        .first.chars.map { |pixel| pixel == '#' ? '1' : '0' }.join
+      @algorithm ||= IO.readlines(INPUT_PATH, chomp: true)
+                       .first.chars.map { |pixel| pixel == '#' ? '1' : '0' }.join
     end
 
     def image
-      @@image ||= IO.read(INPUT_PATH).split("\n\n").last.split("\n").map do |row|
+      @image ||= IO.read(INPUT_PATH).split("\n\n").last.split("\n").map do |row|
         row.split('').map { |pixel| pixel == '#' ? '1' : '0' }
       end
     end

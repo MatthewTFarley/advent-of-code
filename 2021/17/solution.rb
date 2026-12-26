@@ -65,7 +65,7 @@ end
 module Input
   class << self
     def line
-      @@line ||= IO.readlines(INPUT_PATH, chomp: true).first
+      @line ||= IO.readlines(INPUT_PATH, chomp: true).first
     end
 
     def x1 = numbers.[](0)
