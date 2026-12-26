@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   power_consumption
 end
@@ -9,8 +7,6 @@ end
 def part_two
   life_support_rating
 end
-
-private
 
 def power_consumption
   num_chars.transpose.each_with_object([[], []]) do |chars, g_e|
@@ -31,7 +27,7 @@ end
 def oxy_co2(type_index)
   num_chars.dup.tap do |kept|
     mld_index = 0
-    until kept.length == 1 do
+    until kept.length == 1
       mld = most_least_digits(kept)
       kept.select! do |num|
         current_keep = mld[mld_index][type_index]
@@ -50,7 +46,7 @@ def most_least_digits(nums)
   end
 end
 
-ZERO_ONE = ['0', '1'].freeze
+ZERO_ONE = %w[0 1].freeze
 ONE_ZERO = ZERO_ONE.reverse.freeze
 
 def most_least(zeros, ones)

@@ -1,7 +1,6 @@
 # frozen_string_literal: true
-require 'ostruct'
 
-public
+require 'ostruct'
 
 def part_one
   valid_xs
@@ -17,19 +16,17 @@ def part_two
   end.count(&:hit_target?)
 end
 
-private
-
 def positions_for(x, y)
   y_min = [Input.y1, Input.y2].min
-  next_x_inc, next_y_inc = x, y
-  current_x, current_y = 0, 0
+  next_x_inc = x
+  next_y_inc = y
+  current_x = 0
+  current_y = 0
   max_y = current_y
   hit_target = false
   until next_x_inc.zero? && current_y < y_min
     max_y = [max_y, current_y].max
-    if xs.include?(current_x) && ys.include?(current_y)
-      hit_target = true
-    end
+    hit_target = true if xs.include?(current_x) && ys.include?(current_y)
     current_x += next_x_inc
     current_y += next_y_inc
     next_x_inc -= 1 if next_x_inc.positive?
@@ -71,10 +68,10 @@ module Input
       @@line ||= IO.readlines(INPUT_PATH, chomp: true).first
     end
 
-    def x1; numbers[0]; end
-    def x2; numbers[1]; end
-    def y1; numbers[2]; end
-    def y2; numbers[3]; end
+    def x1 = numbers.[](0)
+    def x2 = numbers.[](1)
+    def y1 = numbers.[](2)
+    def y2 = numbers.[](3)
 
     def numbers
       @numbers ||= line.scan(/x=(-?\d+)..(-?\d+), y=(-?\d+)..(-?\d+)/).first.map(&:to_i)

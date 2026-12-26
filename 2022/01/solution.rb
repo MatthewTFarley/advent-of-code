@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   groups.max
 end
@@ -9,8 +7,6 @@ end
 def part_two
   groups.sort.reverse.take(3).sum
 end
-
-private
 
 def groups
   index = 0

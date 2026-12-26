@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   pf = Pathfinder.new
   pf.lowest_total_risk
@@ -12,8 +10,6 @@ def part_two
   pf = Pathfinder.new
   pf.lowest_total_risk
 end
-
-private
 
 class Pathfinder
   attr_accessor :y, :x, :node_visited_symbol
@@ -69,13 +65,15 @@ class Pathfinder
   def pretty_combined
     nodes.map do |row|
       row.map do |node|
-        "#{node.weight},#{(node.distance).to_s.rjust(2, ' ')},#{(node.visited? ? node_visited_index[node] : '.').rjust(2, ' ')}"
+        "#{node.weight},#{node.distance.to_s.rjust(2,
+                                                   ' ')},#{(node.visited? ? node_visited_index[node] : '.').rjust(2,
+                                                                                                                  ' ')}"
       end
     end
   end
 
   def visited_path
-    nodes.map { |row| row.map { |node| node.visited? ? 'x' : '.'} }
+    nodes.map { |row| row.map { |node| node.visited? ? 'x' : '.' } }
   end
 
   private
@@ -92,11 +90,11 @@ class Pathfinder
   end
 
   def current_node
-    node_index[[y,x]]
+    node_index[[y, x]]
   end
 
   def adjacent
-    [bottom, right, top,left].compact
+    [bottom, right, top, left].compact
   end
 
   def unvisited_adjacent
@@ -112,19 +110,19 @@ class Pathfinder
   end
 
   def top
-    y == lower_bound ? nil: nodes[y-1][x]
+    y == lower_bound ? nil : nodes[y - 1][x]
   end
 
   def bottom
-    y == upper_bound ? nil : nodes[y+1][x]
+    y == upper_bound ? nil : nodes[y + 1][x]
   end
 
   def left
-    x == lower_bound ? nil : nodes[y][x-1]
+    x == lower_bound ? nil : nodes[y][x - 1]
   end
 
   def right
-    x == upper_bound ? nil : nodes[y][x+1]
+    x == upper_bound ? nil : nodes[y][x + 1]
   end
 
   def lower_bound
@@ -138,7 +136,7 @@ end
 
 class Node
   attr_accessor :y, :x, :distance, :visited, :weight, :parent
-  alias_method :visited?, :visited
+  alias visited? visited
 
   def initialize(y, x, weight)
     @y = y
@@ -183,14 +181,14 @@ end
 module Input
   class << self
     def raw
-      @@raw ||=IO.readlines(INPUT_PATH, chomp: true).map { |row| row.split('').map(&:to_i) }
+      @@raw ||= IO.readlines(INPUT_PATH, chomp: true).map { |row| row.split('').map(&:to_i) }
     end
 
     def nodes
       @@nodes ||= IO.readlines(INPUT_PATH, chomp: true)
-        .map.with_index do |row, y|
-          row.split('').map.with_index { |cell, x| Node.new(y, x, cell.to_i) }
-        end
+                    .map.with_index do |row, y|
+        row.split('').map.with_index { |cell, x| Node.new(y, x, cell.to_i) }
+      end
     end
 
     def five_times

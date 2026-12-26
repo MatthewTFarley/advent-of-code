@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_two
   File
     .open(INPUT_PATH, &:read)
@@ -10,25 +8,24 @@ def part_two
       fields = passport.split("\s").map { |field| field.split(':') }.to_h
       required_fields = fields.reject { |field,| field == 'cid' }
       next if !required_fields.count == 7
-      next if !byr_valid?(required_fields['byr'])
-      next if !ecl_valid?(required_fields['ecl'])
-      next if !eyr_valid?(required_fields['eyr'])
-      next if !hgt_valid?(required_fields['hgt'])
-      next if !hcl_valid?(required_fields['hcl'])
-      next if !iyr_valid?(required_fields['iyr'])
-      next if !pid_valid?(required_fields['pid'])
+      next unless byr_valid?(required_fields['byr'])
+      next unless ecl_valid?(required_fields['ecl'])
+      next unless eyr_valid?(required_fields['eyr'])
+      next unless hgt_valid?(required_fields['hgt'])
+      next unless hcl_valid?(required_fields['hcl'])
+      next unless iyr_valid?(required_fields['iyr'])
+      next unless pid_valid?(required_fields['pid'])
+
       memo[:count] = memo[:count].next
     end[:count]
 end
-
-private
 
 def byr_valid?(byr)
   byr.to_i.between? 1920, 2002
 end
 
 def ecl_valid?(ecl)
-  %w(amb blu brn gry grn hzl oth).include? ecl
+  %w[amb blu brn gry grn hzl oth].include? ecl
 end
 
 def eyr_valid?(eyr)
@@ -38,7 +35,8 @@ end
 def hgt_valid?(hgt)
   return false if hgt.nil?
 
-  value, unit = [hgt[0..-2].to_i, hgt[-2..-1]]
+  value = hgt[0..-2].to_i
+  unit = hgt[-2..]
 
   case unit
   when 'cm' then value.between? 150, 193
@@ -56,5 +54,5 @@ def iyr_valid?(iyr)
 end
 
 def pid_valid?(pid)
-  /^[\d]{9}$/.match pid
+  /^\d{9}$/.match pid
 end

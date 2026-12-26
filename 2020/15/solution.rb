@@ -1,20 +1,19 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   get_nth_number(2020)
 end
 
 def part_two
-  get_nth_number(30000000)
+  get_nth_number(30_000_000)
 end
-
-private
 
 def get_nth_number(n)
   cache = {}
-  numbers.each.with_index(1) { |num, index| cache[num] ||= []; cache[num] << index }
+  numbers.each.with_index(1) do |num, index|
+    cache[num] ||= []
+    cache[num] << index
+  end
   numbers.length.next.upto(n).each do |index|
     last_num = numbers.last
     occurrences = cache[last_num]

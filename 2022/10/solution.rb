@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   input.each_with_object(Renderer.new) do |line, renderer|
     type, num = line.split(' ')
@@ -27,8 +25,6 @@ def part_two
     end
   end.screen.chomp
 end
-
-private
 
 class Renderer
   attr_accessor :cycle, :register, :signal_sum, :screen
@@ -59,7 +55,7 @@ class Renderer
   end
 
   def should_render_newline?
-    cycle % 40 == 0
+    (cycle % 40).zero?
   end
 
   def update_signal_sum

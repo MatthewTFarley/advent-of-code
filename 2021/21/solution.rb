@@ -1,15 +1,10 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   play_game.then { |game| game.loser.points * game.die.times_rolled }
 end
 
-def part_two
-end
-
-private
+def part_two; end
 
 def play_game
   Game.new(
@@ -116,9 +111,9 @@ module Input
   class << self
     def starting
       @@starting ||= IO
-        .readlines(INPUT_PATH, chomp: true)
-        .flat_map { |line| line.scan(/Player \d starting position: (\d+)/).first }
-        .map(&:to_i)
+                     .readlines(INPUT_PATH, chomp: true)
+                     .flat_map { |line| line.scan(/Player \d starting position: (\d+)/).first }
+                     .map(&:to_i)
     end
   end
 end

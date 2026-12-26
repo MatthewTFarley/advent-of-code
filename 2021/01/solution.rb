@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   previous_number = input.first
 
@@ -26,8 +24,6 @@ def part_two
     (window_sum > previous_sum).tap { previous_sum = window_sum }
   end
 end
-
-private
 
 def input
   @input ||= IO.readlines(INPUT_PATH).map(&:to_i)

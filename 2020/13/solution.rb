@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   next_bus_to_arrive.id * time_to_wait
 end
@@ -9,8 +7,6 @@ end
 def part_two
   first_staggered_occurrence
 end
-
-private
 
 def lines
   @lines ||= IO.readlines(INPUT_PATH, chomp: true)
@@ -21,8 +17,8 @@ def earliest_arrival
 end
 
 Bus = Struct.new :id, :index, :next_arrival_at do
-  def <=>(other_bus)
-    other_bus.next_arrival_at <=> next_arrival_at
+  def <=>(other)
+    other.next_arrival_at <=> next_arrival_at
   end
 
   def increment!
@@ -48,16 +44,15 @@ def time_to_wait
 end
 
 def next_bus_to_arrive
-  @next_bus_to_arrive ||= begin
-    buses.reduce(Bus.new(-1, -1, Float::INFINITY)) do |next_bus, bus|
-      bus.increment! until bus.next_arrival_at >= earliest_arrival
-      [bus, next_bus].max
-    end
+  @next_bus_to_arrive ||= buses.reduce(Bus.new(-1, -1, Float::INFINITY)) do |next_bus, bus|
+    bus.increment! until bus.next_arrival_at >= earliest_arrival
+    [bus, next_bus].max
   end
 end
 
 def first_staggered_occurrence
-  first_occurence, running_product = 0, 1
+  first_occurence = 0
+  running_product = 1
 
   buses.each do |bus|
     first_occurence += running_product until ((first_occurence + bus.index) % bus.id).zero?

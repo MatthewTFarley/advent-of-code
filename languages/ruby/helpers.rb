@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # Splits the input into lines.
 def lines(input)
   input.split("\n", -1)

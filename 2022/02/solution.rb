@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   symbol_pairs.sum do |symbol_pair|
     round_result(*symbol_pair).player_two.round_score
@@ -14,66 +12,64 @@ def part_two
   end
 end
 
-private
-
 SYMBOL_TO_NAME = {
   'A' => 'rock',
   'B' => 'paper',
-  'C' => 'scissors',
+  'C' => 'scissors'
 }.freeze
 
 SYMBOL_CONVERT = {
   'X' => 'A',
   'Y' => 'B',
-  'Z' => 'C',
+  'Z' => 'C'
 }.freeze
 
 TARGET_RESULT_SYMBOL_TO_NAME = {
   'X' => 'lose',
   'Y' => 'draw',
-  'Z' => 'win',
-}
+  'Z' => 'win'
+}.freeze
 
 SELECTION_VALUE = {
   'rock' => 1,
   'paper' => 2,
-  'scissors' => 3,
+  'scissors' => 3
 }.freeze
 
 RESULT = {
   'rock' => {
     'rock' => 3,
     'paper' => 0,
-    'scissors' => 6,
+    'scissors' => 6
   }.freeze,
   'paper' => {
     'rock' => 6,
     'paper' => 3,
-    'scissors' => 0,
+    'scissors' => 0
   }.freeze,
   'scissors' => {
     'rock' => 0,
     'paper' => 6,
-    'scissors' => 3,
-  }.freeze,
+    'scissors' => 3
+  }.freeze
 }.freeze
 
 TARGET_RESULT = {
   'rock' => {
     'lose' => 'scissors',
     'draw' => 'rock',
-    'win' => 'paper',
+    'win' => 'paper'
   }.freeze,
   'paper' => {
     'lose' => 'rock',
     'draw' => 'paper',
-    'win' => 'scissors',
+    'win' => 'scissors'
   }.freeze,
   'scissors' => {
     'lose' => 'paper',
     'draw' => 'scissors',
-    'win' => 'rock',
-  }.freeze,
+    'win' => 'rock'
+  }.freeze
 }.freeze
 
 RoundResult = Struct.new(:player_one, :player_two)
@@ -83,17 +79,17 @@ PlayerResult = Struct.new(:result_value, :selection_value) do
   end
 end
 
-def round_result(symbolA, symbolB)
+def round_result(symbol_a, symbol_b)
   RoundResult.new(
-    player_result(symbolA, symbolB),
-    player_result(symbolB, symbolA)
+    player_result(symbol_a, symbol_b),
+    player_result(symbol_b, symbol_a)
   )
 end
 
-def player_result(symbolA, symbolB)
+def player_result(symbol_a, symbol_b)
   PlayerResult.new(
-    RESULT[symbolA][symbolB],
-    SELECTION_VALUE[symbolA],
+    RESULT[symbol_a][symbol_b],
+    SELECTION_VALUE[symbol_a]
   )
 end
 
@@ -107,18 +103,18 @@ end
 
 def target_result_pairs
   format_input do |line|
-    line.split(' ').then do |(symbolA, symbolB)|
-      a = SYMBOL_TO_NAME[symbolA]
+    line.split(' ').then do |(symbol_a, symbol_b)|
+      a = SYMBOL_TO_NAME[symbol_a]
       [
         a,
-        TARGET_RESULT[a][TARGET_RESULT_SYMBOL_TO_NAME[symbolB]]
+        TARGET_RESULT[a][TARGET_RESULT_SYMBOL_TO_NAME[symbol_b]]
       ]
     end
   end
 end
 
-def format_input
-  input.map { |line| yield line }
+def format_input(&block)
+  input.map(&block)
 end
 
 def input

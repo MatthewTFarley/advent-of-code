@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   solve_with_small_cave_visit_limit_of(1)
 end
@@ -10,16 +8,15 @@ def part_two
   solve_with_small_cave_visit_limit_of(2)
 end
 
-private
-
 def solve_with_small_cave_visit_limit_of(small_cave_visit_limit)
   Traversal.new(small_cave_visit_limit).successful_traversals.count
 end
 
 class Traversal
   attr_reader :sub_traversals, :success, :initial_traversal
-  attr_accessor :current_cave, :cave_visits
-  alias_method :success?, :success
+  attr_accessor :current_cave
+  attr_writer :cave_visits
+  alias success? success
 
   def initialize(small_cave_visit_limit)
     @current_cave = Input.caves.find(&:starting?)
@@ -34,17 +31,17 @@ class Traversal
     self.small_cave_visit_limit = 1 if reached_small_cave_visit_limit_for?(current_cave)
 
     reachable_caves.each do |cave|
-      initial_traversal.sub_traversals << self.dup.tap do |sub_traversal|
+      initial_traversal.sub_traversals << dup.tap do |sub_traversal|
         sub_traversal.cave_visits = cave_visits.dup
         sub_traversal.current_cave = cave
         sub_traversal.traverse
       end
     end
-    self.tap { self.success = true if current_cave.ending? }
+    tap { self.success = true if current_cave.ending? }
   end
 
   def traversals
-    @traversals ||= [self.traverse, *sub_traversals]
+    @traversals ||= [traverse, *sub_traversals]
   end
 
   def successful_traversals
@@ -97,12 +94,12 @@ end
 module Input
   class << self
     def file
-      @@lines = IO.read(INPUT_PATH)
+      @lines = IO.read(INPUT_PATH)
     end
 
     def caves
-      @@caves ||= begin
-          file.scan(/^(\w+)-(\w+)$/).each_with_object({}) do |(name_a, name_b), caves|
+      @caves ||= begin
+        file.scan(/^(\w+)-(\w+)$/).each_with_object({}) do |(name_a, name_b), caves|
           cave_a = caves[name_a] || Cave.new(name_a)
           cave_b = caves[name_b] || Cave.new(name_b)
           cave_a.adjacent_caves << cave_b

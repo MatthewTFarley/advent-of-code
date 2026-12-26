@@ -1,7 +1,6 @@
 # frozen_string_literal: true
-require 'ostruct'
 
-public
+require 'ostruct'
 
 def part_one
   moves = 0
@@ -14,8 +13,8 @@ def part_one
       grid.map(&:dup).tap do |previous_grid|
         previous_grid.each_with_index do |row, y|
           row.each_with_index do |cell, x|
-            x1 = (x + 1 == row.length)  ? 0 : x + 1
-            y1 = (y + 1 == grid.length) ? 0 : y + 1
+            x1 = x + 1 == row.length  ? 0 : x + 1
+            y1 = y + 1 == grid.length ? 0 : y + 1
 
             if cell == '>' && previous_grid[y][x1] == '.'
               grid[y][x] = '.' if grid[y][x] == previous_grid[y][x]
@@ -23,15 +22,15 @@ def part_one
               moves += 1
             end
 
-            if cell == 'v' &&
-                (
-                  (previous_grid[y1][x] == '.' && previous_grid[y1][x - 1] != '>') ||
-                  (previous_grid[y1][x] == '>' && previous_grid[y1][x1] == '.')
-                )
-              grid[y][x] = '.' if grid[y][x] == previous_grid[y][x]
-              grid[y1][x] = 'v'
-              moves += 1
-            end
+            next unless cell == 'v' &&
+                        (
+                          (previous_grid[y1][x] == '.' && previous_grid[y1][x - 1] != '>') ||
+                          (previous_grid[y1][x] == '>' && previous_grid[y1][x1] == '.')
+                        )
+
+            grid[y][x] = '.' if grid[y][x] == previous_grid[y][x]
+            grid[y1][x] = 'v'
+            moves += 1
           end
         end
       end
@@ -46,8 +45,6 @@ end
 def pretty(grid)
   grid.map(&:join)
 end
-
-private
 
 module Input
   class << self

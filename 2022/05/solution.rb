@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   process_intructions do |from_stack, to_stack, count|
     count.times do
@@ -15,8 +13,6 @@ def part_two
     to_stack.concat(from_stack.slice!((-count)..))
   end
 end
-
-private
 
 def process_intructions
   instructions.each do |count, from, to|
@@ -60,12 +56,11 @@ end
 
 def instructions
   input
-  .reverse
-  .take_while { |line| !line.strip.empty? }
-  .map { |line| line.scan(/\d+/).map(&:to_i) }
-  .reverse
+    .reverse
+    .take_while { |line| !line.strip.empty? }
+    .map { |line| line.scan(/\d+/).map(&:to_i) }
+    .reverse
 end
-
 
 def input
   @input ||= IO.readlines(INPUT_PATH, chomp: true)

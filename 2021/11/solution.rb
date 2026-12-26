@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   Grid.new.run(100).flash_count
 end
@@ -9,8 +7,6 @@ end
 def part_two
   Grid.new.run_until_synchronized
 end
-
-private
 
 class Grid
   attr_reader :grid, :flash_count
@@ -21,7 +17,7 @@ class Grid
   end
 
   def run(n)
-    self.tap { n.times { step! } }
+    tap { n.times { step! } }
   end
 
   def run_until_synchronized
@@ -98,10 +94,10 @@ class Octopus
   end
 
   def reset!
-    if value == 10
-      self.value = 0
-      self.flashed = false
-    end
+    return unless value == 10
+
+    self.value = 0
+    self.flashed = false
   end
 
   def flash!
@@ -114,8 +110,8 @@ class Octopus
 
   def adjacent
     @adjacent ||= [
-      top_left,    top,       top_right,
-      left,                       right,
+      top_left, top, top_right,
+      left, right,
       bottom_left, bottom, bottom_right
     ].compact.sort_by { |octo| [octo.x, octo.y] }
   end
@@ -195,7 +191,7 @@ class Input
     def grid
       @@grid ||=
         IO.readlines(INPUT_PATH, chomp: true)
-        .map.with_index do |row, y|
+          .map.with_index do |row, y|
           row.split('').map.with_index do |octo, x|
             Octopus.new(octo.to_i, y, x)
           end

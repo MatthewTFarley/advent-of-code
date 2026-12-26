@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   BearingShip.new(instructions).execute_instructions!.manhattan_distance
 end
@@ -9,8 +7,6 @@ end
 def part_two
   WaypointShip.new(instructions).execute_instructions!.manhattan_distance
 end
-
-private
 
 NORTH = 'N'
 SOUTH = 'S'
@@ -24,19 +20,19 @@ DIRECTION = {
   NORTH => NORTH,
   EAST => EAST,
   SOUTH => SOUTH,
-  WEST => WEST,
+  WEST => WEST
 }.freeze
 
 ROTATE = {
   LEFT => LEFT,
-  RIGHT => RIGHT,
+  RIGHT => RIGHT
 }.freeze
 
 NEXT = {
   DIRECTION[NORTH] => DIRECTION[EAST],
   DIRECTION[EAST] => DIRECTION[SOUTH],
   DIRECTION[SOUTH] => DIRECTION[WEST],
-  DIRECTION[WEST] => DIRECTION[NORTH],
+  DIRECTION[WEST] => DIRECTION[NORTH]
 }.freeze
 
 PRED = NEXT.invert.freeze
@@ -45,7 +41,7 @@ FLIP = {
   DIRECTION[NORTH] => DIRECTION[SOUTH],
   DIRECTION[EAST] => DIRECTION[WEST],
   DIRECTION[SOUTH] => DIRECTION[NORTH],
-  DIRECTION[WEST] => DIRECTION[EAST],
+  DIRECTION[WEST] => DIRECTION[EAST]
 }.freeze
 
 def instructions
@@ -81,13 +77,14 @@ class Ship
   private
 
   def execute!(instruction, adjunct = nil)
-    a, m = instruction.action, instruction.magnitude
+    a = instruction.action
+    m = instruction.magnitude
 
     case a
     when *DIRECTION.values then move!(self, a, m)
     when ROTATE[LEFT] then (m / 90).times { adjunct.pred! }
     when ROTATE[RIGHT] then (m / 90).times { adjunct.next! }
-    else raise ActionError.new "Action #{a.inspect} cannot be handled."
+    else raise ActionError, "Action #{a.inspect} cannot be handled."
     end
   end
 
@@ -117,9 +114,8 @@ class BearingShip < Ship
   end
 
   def execute_instructions!
-    self.tap do
+    tap do
       instructions.each do |i|
-
         if i.action == FORWARD
           move!(self, bearing.direction, i.magnitude)
         else
@@ -143,9 +139,10 @@ class WaypointShip < Ship
   end
 
   def execute_instructions!
-    self.tap do
+    tap do
       instructions.each do |i|
-        a, m = i.action, i.magnitude
+        a = i.action
+        m = i.magnitude
 
         case a
         when *DIRECTION.values then move!(waypoint, a, m)
@@ -174,11 +171,11 @@ class Waypoint
   end
 
   def next!
-    self.x, self.y = y, -self.x
+    self.x, self.y = y, -x # rubocop:disable Style/ParallelAssignment -- y needs the old x
   end
 
   def pred!
-    self.x, self.y = -self.y, x
+    self.x, self.y = -y, x # rubocop:disable Style/ParallelAssignment -- y needs the old x
   end
 
   def sync!

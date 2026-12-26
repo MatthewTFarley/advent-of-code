@@ -1,14 +1,12 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   invalid = []
   other.each do |ticket|
     ticket.each do |field|
-      any = rules.any? do |name, ranges|
+      any = rules.any? do |_name, ranges|
         a_start, a_end, b_start, b_end = ranges
-        valid = field.between?(a_start, a_end) || field.between?(b_start, b_end)
+        field.between?(a_start, a_end) || field.between?(b_start, b_end)
         field.between?(a_start, a_end) || field.between?(b_start, b_end)
       end
       invalid << field unless any
@@ -22,9 +20,9 @@ def part_two
 
   other.each_with_index do |ticket, i|
     ticket.each do |field|
-      any = rules.any? do |name, ranges|
+      any = rules.any? do |_name, ranges|
         a_start, a_end, b_start, b_end = ranges
-        valid = field.between?(a_start, a_end) || field.between?(b_start, b_end)
+        field.between?(a_start, a_end) || field.between?(b_start, b_end)
       end
 
       invalid_indexes << i unless any
@@ -52,22 +50,19 @@ def part_two
   determined_indices = []
   index_lookup = {}
 
-  until determined_indices.length == my.length - 1 do
-    valids.each do |k,v|
+  until determined_indices.length == my.length - 1
+    valids.each do |k, v|
       unrecorded_determined_indices = v - determined_indices
       if unrecorded_determined_indices.count == 1
-        determined_indices = determined_indices | unrecorded_determined_indices
+        determined_indices |= unrecorded_determined_indices
         index_lookup[k] = unrecorded_determined_indices.first
       end
-
     end
   end
 
   index_lookup[(rules.keys - index_lookup.keys).first] = possible_indices.sum - index_lookup.values.sum
   rules.filter_map { |(name)| my[index_lookup[name]] if /^departure/.match? name }.reduce(1, :*)
 end
-
-private
 
 def text
   @text ||= File.read(INPUT_PATH).gsub("your ticket:\n", '').gsub("nearby tickets:\n", '')

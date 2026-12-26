@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   commands.each_with_object({ distance: 0, depth: 0 }) do |(direction, magnitude), coordinates|
     case direction
@@ -23,8 +21,6 @@ def part_two
     end
   end.then(&:values).take(2).reduce(1, &:*)
 end
-
-private
 
 def commands
   input.map do |command|

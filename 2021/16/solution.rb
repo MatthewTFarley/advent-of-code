@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   packets.sum(&:version)
 end
@@ -9,8 +7,6 @@ end
 def part_two
   packet.perform_operation
 end
-
-private
 
 def packet
   OperatorPacket.new(Input.bits).decode!
@@ -105,9 +101,11 @@ class OperatorPacket < BasePacket
     protected
 
     def parse_next_packet(remaining_bits, sub_packets)
-      this_packet_bits = literal_type?(remaining_bits) ?
-        create_new_literal_packet(remaining_bits, sub_packets) :
-        create_new_operator_packet(remaining_bits, sub_packets)
+      this_packet_bits = if literal_type?(remaining_bits)
+                           create_new_literal_packet(remaining_bits, sub_packets)
+                         else
+                           create_new_operator_packet(remaining_bits, sub_packets)
+                         end
 
       remaining_bits[this_packet_bits.length, remaining_bits.length - this_packet_bits.length]
     end
@@ -131,12 +129,12 @@ class OperatorPacket < BasePacket
       # slice into substrings of 5 chars
       assumed_packet_length = remaining_bits.length - HEADER_LENGTH
       slices = remaining_bits[HEADER_LENGTH, assumed_packet_length]
-        .chars.each_slice(5).map(&:join)
+               .chars.each_slice(5).map(&:join)
       # take all the slices that have a 1 in the first char position
       # then take the slice after the last 1-slice to get the final 0-slice
       kept_slices = slices
-        .take_while { |slice| slice[0] == '1' }
-        .tap { |kept| kept << slices[kept.length] }
+                    .take_while { |slice| slice[0] == '1' }
+                    .tap { |kept| kept << slices[kept.length] }
       packet_length = HEADER_LENGTH + kept_slices.sum(&:length)
       remaining_bits[0, packet_length].tap do |next_packet_bits|
         packets << LiteralPacket.new(next_packet_bits)
@@ -159,9 +157,7 @@ class OperatorPacket < BasePacket
       [].tap do |sub_packets|
         remaining_bits = sub_packet_bits
 
-        while bits_left?(remaining_bits)
-          remaining_bits = parse_next_packet(remaining_bits, sub_packets)
-        end
+        remaining_bits = parse_next_packet(remaining_bits, sub_packets) while bits_left?(remaining_bits)
       end
     end
   end
@@ -192,7 +188,7 @@ class OperatorPacket < BasePacket
 
   LENGTH_PARSER_BY_TYPE = {
     0 => BitLengthParser,
-    1 => PacketLengthParser,
+    1 => PacketLengthParser
   }.freeze
 end
 
@@ -218,7 +214,7 @@ class LiteralPacket < BasePacket
       .each_slice(5)
       .map(&:join)
       .take_while { |slice| slice.length == 5 }
-      .map { |slice| slice[1,4] }
+      .map { |slice| slice[1, 4] }
       .join
       .to_i(2)
   end

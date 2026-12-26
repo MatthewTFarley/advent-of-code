@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   find(:winner)
 end
@@ -10,12 +8,10 @@ def part_two
   find(:last_place)
 end
 
-private
-
 def find(target)
   BingoGame.new(bingo_boards, numbers_to_call)
-    .public_send(target)
-    .reduce(1, &:*)
+           .public_send(target)
+           .reduce(1, &:*)
 end
 
 class BingoGame
@@ -26,17 +22,13 @@ class BingoGame
 
   def winner
     call_numbers do |board, number|
-      if board.winning?
-        return [board.unmarked_sum, number]
-      end
+      return [board.unmarked_sum, number] if board.winning?
     end
   end
 
   def last_place
     call_numbers do |bingo_board, number|
-      if non_winning_bingo_boards.empty?
-        return [bingo_board.unmarked_sum, number]
-      end
+      return [bingo_board.unmarked_sum, number] if non_winning_bingo_boards.empty?
     end
   end
 

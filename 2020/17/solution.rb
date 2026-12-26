@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   active_cube_count_for(Matrix.new(lines))
 end
@@ -9,8 +7,6 @@ end
 def part_two
   active_cube_count_for(HyperMatrix.new(lines))
 end
-
-private
 
 def active_cube_count_for(matrix)
   6.times.reduce(matrix) do |m|
@@ -30,19 +26,19 @@ class Matrix
   }.freeze
 
   DIRECTIONS = [
-  # lower plane (z = -1)
+    # lower plane (z = -1)
     [-1, -1, -1], [-1, +0, -1], [-1, +1, -1],
     [+0, -1, -1], [+0, +0, -1], [+0, +1, -1],
     [+1, -1, -1], [+1, +0, -1], [+1, +1, -1],
-  # current plane (z = 0)
+    # current plane (z = 0)
     [-1, -1, +0], [-1, +0, +0], [-1, +1, +0],
     [+0, -1, +0],               [+0, +1, +0],
     [+1, -1, +0], [+1, +0, +0], [+1, +1, +0],
-  # upper plane (z = 1)
+    # upper plane (z = 1)
     [-1, -1, +1], [-1, +0, +1], [-1, +1, +1],
     [+0, -1, +1], [+0, +0, +1], [+0, +1, +1],
-    [+1, -1, +1], [+1, +0, +1], [+1, +1, +1],
-  ]
+    [+1, -1, +1], [+1, +0, +1], [+1, +1, +1]
+  ].freeze
 
   attr_reader :lines
   attr_writer :cube_cache
@@ -58,8 +54,8 @@ class Matrix
         cube = cube_cache[cp_cube.coords]
         if cube.active?
           cp_cube.flip! unless [2, 3].include?(cube.active_neighbors.count)
-        else
-          cp_cube.flip! if cube.active_neighbors.count == 3
+        elsif cube.active_neighbors.count == 3
+          cp_cube.flip!
         end
       end
     end
@@ -93,8 +89,8 @@ class Matrix
   private
 
   def copy
-    Matrix.new(self.lines).tap do |matrix|
-      cube_cache.values.each do |cube|
+    Matrix.new(lines).tap do |matrix|
+      cube_cache.each_value do |cube|
         matrix.cube_cache[cube.coords] = Cube.new(*cube.attrs, matrix)
       end
     end
@@ -111,7 +107,7 @@ class HyperMatrix < Matrix
       [0, 0, 0, -1],
       [0, 0, 0, +1],
       *[-1, 0, 1].flat_map { |w| Matrix::DIRECTIONS.map { |coord| [*coord, w] } }
-    ]
+    ].freeze
 
   def cube_cache
     @cube_cache ||=
@@ -128,8 +124,8 @@ class HyperMatrix < Matrix
   private
 
   def copy
-    HyperMatrix.new(self.lines).tap do |matrix|
-      cube_cache.values.each do |cube|
+    HyperMatrix.new(lines).tap do |matrix|
+      cube_cache.each_value do |cube|
         matrix.cube_cache[cube.coords] = HyperCube.new(*cube.attrs, matrix)
       end
     end
@@ -141,8 +137,8 @@ class Cube
   INACTIVE = Matrix::CUBE_STATES[:inactive]
 
   FLIP = {
-    ACTIVE   => INACTIVE,
-    INACTIVE => ACTIVE,
+    ACTIVE => INACTIVE,
+    INACTIVE => ACTIVE
   }.freeze
 
   attr_accessor :state

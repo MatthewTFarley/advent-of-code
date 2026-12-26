@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one(color = 'shiny gold')
   get_ancestors_of(color).uniq.count
 end
@@ -9,8 +7,6 @@ end
 def part_two(color = 'shiny gold')
   get_descendants_count_for(color)
 end
-
-private
 
 def get_ancestors_of(color, memo = [])
   ancestors = ancestors_index[color]

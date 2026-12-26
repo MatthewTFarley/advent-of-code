@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   write_to_memory(get_lines) do |memory, mask, address, value|
     memory[address] = masked_value(mask, value)
@@ -14,19 +12,17 @@ def part_two
   end.values.sum
 end
 
-private
-
 class String
   def to_binary(length = 36)
     ['%b', self].reduce(:%).rjust(length, '0')
   end
 
   def to_a
-    self.split('')
+    split('')
   end
 
   def to_binary_a
-    self.to_binary.to_a
+    to_binary.to_a
   end
 end
 
@@ -34,6 +30,7 @@ def write_to_memory(lines, &block)
   mask = nil
   lines.each_with_object({}) do |line, memory|
     next mask = to_mask(line).to_a if /^mask/.match?(line)
+
     yield memory, mask, *address_and_value_from(line)
   end
 end
@@ -41,7 +38,8 @@ end
 def save(memory, value, address)
   address.partition('X').then do |before_x, x, after_x|
     return memory[address] = value.to_i if x.empty?
-    %w(0 1).each { |bit| save(memory, value, "#{before_x}#{bit}#{after_x}") }
+
+    %w[0 1].each { |bit| save(memory, value, "#{before_x}#{bit}#{after_x}") }
   end
 end
 
@@ -59,13 +57,13 @@ end
 
 def masked_value(mask, value)
   mask.zip(value.to_binary_a).reduce('') do |acc, (mask_bit, value_bit)|
-    acc += mask_bit == 'X' ? value_bit : mask_bit
+    acc + (mask_bit == 'X' ? value_bit : mask_bit)
   end.to_i(2)
 end
 
 def masked_address(mask, address)
   mask.zip(address.to_binary_a).reduce('') do |acc, (mask_bit, address_bit)|
-    acc += mask_bit == 'X' ? mask_bit : bitwise_or(mask_bit, address_bit)
+    acc + (mask_bit == 'X' ? mask_bit : bitwise_or(mask_bit, address_bit))
   end
 end
 

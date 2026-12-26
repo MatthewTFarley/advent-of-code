@@ -1,15 +1,13 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
-  destructured_lines.count do |(num1, num2, char1, char2, target_char, password)|
+  destructured_lines.count do |(num1, num2, _char1, _char2, target_char, password)|
     password.count(target_char).between?(num1, num2)
   end
 end
 
 def part_two
-  destructured_lines.count do |(num1, num2, char1, char2, target_char, password)|
+  destructured_lines.count do |(_num1, _num2, char1, char2, target_char, _password)|
     [char1, char2].one?(target_char)
   end
 end

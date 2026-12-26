@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   least_fuel_cost do |fuel_cost_tracker, starting, ending|
     travel_distance = distance(starting, ending)
@@ -13,20 +11,18 @@ end
 def part_two
   least_fuel_cost do |fuel_cost_tracker, starting, ending|
     travel_distance = distance(starting, ending)
-    travel_distance.times.with_index(1) do |fuel_cost|
+    travel_distance.times do |fuel_cost|
       fuel_cost_tracker[ending] += fuel_cost * frequency[starting]
     end
   end
 end
-
-private
 
 def least_fuel_cost
   minmax.each_with_object(Hash.new(0)) do |ending, fuel_cost_tracker|
     unique_starting_positions.each do |starting|
       yield fuel_cost_tracker, starting, ending
     end
-  end.values.sort.first
+  end.values.min
 end
 
 def distance(x, y)
@@ -47,10 +43,10 @@ end
 
 def input
   IO
-  .readlines(INPUT_PATH, chomp: true)
-  .first
-  .split(',')
-  .map(&:to_i)
+    .readlines(INPUT_PATH, chomp: true)
+    .first
+    .split(',')
+    .map(&:to_i)
 end
 
 # guesses

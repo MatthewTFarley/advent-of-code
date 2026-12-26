@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   ImageAssembler.new(tiles).corner_ids.reduce(1, &:*)
 end
@@ -9,27 +7,25 @@ end
 # incomplete
 def part_two
   ImageAssembler.new(tiles)
-    .corresponding_index
-    .then do |index|
-      match_tally = index
-        .keys
-        .map(&:first)
-        .tally
+                .corresponding_index
+                .then do |index|
+                  match_tally = index
+                                .keys
+                                .map(&:first)
+                                .tally
 
-      {corners: 2, sides: 3, center: 4 }.each_with_object({}) do |(position, adj_sides), hash|
-        tiles = match_tally.select { |k, v| v == adj_sides }
-        hash[position] = index.select { |s, os| tiles.include? s[0] }
-      end
-    end
+                  { corners: 2, sides: 3, center: 4 }.each_with_object({}) do |(position, adj_sides), hash|
+                    tiles = match_tally.select { |_k, v| v == adj_sides }
+                    hash[position] = index.select { |s, _os| tiles.include? s[0] }
+                  end
+                end
 end
-
-private
 
 class ImageAssembler
   attr_reader :tile_index
 
   def initialize(tiles)
-    @tile_index ||= tiles.each_with_object({}) do |tile, hash|
+    @tile_index = tiles.each_with_object({}) do |tile, hash|
       t = Tile.new(tile.first.first, tile.slice(1..))
       hash[t.id] = t
     end
@@ -41,7 +37,7 @@ class ImageAssembler
       .keys
       .map(&:first)
       .tally
-      .select { |k, v| v == 2}
+      .select { |_k, v| v == 2 }
       .keys
   end
 
@@ -49,15 +45,13 @@ class ImageAssembler
     @corresponding_index ||=
       tiles.each_with_object({}) do |tile, hash|
         other_tiles = tiles.reject { |t| tile.id == t.id }
-        [:top, :right, :bottom, :left].each do |side|
+        %i[top right bottom left].each do |side|
           [*other_tiles, *other_tiles.map(&:flip)].each do |ot|
             tile_side = tile.send(side)
-            [:top, :right, :bottom, :left].each do |o_side|
+            %i[top right bottom left].each do |o_side|
               ot_side = ot.send(o_side)
 
-              if tile_side == ot_side
-                hash[[tile.id, side]] = [ot.id, o_side]
-              end
+              hash[[tile.id, side]] = [ot.id, o_side] if tile_side == ot_side
             end
           end
         end
@@ -77,7 +71,7 @@ class ImageAssembler
   end
 
   def duplicate_sides
-    @duplicate_sides ||= sides_tally.select { |side, count| count > 1  }.map(&:first)
+    @duplicate_sides ||= sides_tally.select { |_side, count| count > 1 }.map(&:first)
   end
 
   def sides_tally
@@ -154,7 +148,7 @@ def tiles
     .each_slice(12)
     .map { |tile| tile.take(11) }
     .map do |tile|
-      tile.map.with_index { |row, i| i == 0 ? row.scan(/\d+/).map(&:to_i) : row.split('') }
+      tile.map.with_index { |row, i| i.zero? ? row.scan(/\d+/).map(&:to_i) : row.split('') }
     end
 end
 

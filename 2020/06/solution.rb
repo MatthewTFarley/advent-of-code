@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   groups.map(&count_any_unique_yes).sum
 end
@@ -9,8 +7,6 @@ end
 def part_two
   groups.map(&count_all_yes).sum
 end
-
-private
 
 def groups
   @groups ||= File.open(INPUT_PATH, &:read).split("\n\n")

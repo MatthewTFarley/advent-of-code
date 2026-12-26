@@ -1,19 +1,12 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   ingredient_finder.possible_ingredient_lookup
 end
 
-def part_two
-end
-
-private
+def part_two; end
 
 class IngredientFinder
-  require 'set'
-
   attr_reader :ingredient_lists
 
   def initialize(ingredient_lists)
@@ -22,22 +15,22 @@ class IngredientFinder
 
   def possible_allergy_lookup
     @possible_allergy_lookup ||=
-      ingredient_lists.each_with_object(Hash.new) do |list, lookup|
+      ingredient_lists.each_with_object({}) do |list, lookup|
         list.ingredients.each do |i|
           lookup[i] ||= []
           lookup[i] = [*lookup[i], *list.allergies]
         end
-      end.each_with_object({}) { |(k, v), lookup| lookup[k] = v.tally }
+      end.transform_values(&:tally)
   end
 
   def possible_ingredient_lookup
     @possible_ingredient_lookup ||=
-      ingredient_lists.each_with_object(Hash.new) do |list, lookup|
+      ingredient_lists.each_with_object({}) do |list, lookup|
         list.allergies.each do |i|
           lookup[i] ||= []
           lookup[i] = [*lookup[i], *list.ingredients]
         end
-      end.each_with_object({}) { |(k, v), lookup| lookup[k] = v.tally }
+      end.transform_values(&:tally)
   end
 
   def distinct_allergies

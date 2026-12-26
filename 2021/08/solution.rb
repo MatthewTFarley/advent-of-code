@@ -1,11 +1,9 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   signal_decoders.sum do |signal_decoder|
     signal_decoder.display_to_numbers.count do |num|
-      [1,4,7,8].include?(num)
+      [1, 4, 7, 8].include?(num)
     end
   end
 end
@@ -15,8 +13,6 @@ def part_two
     signal_decoder.display_to_numbers.map(&:to_s).join('').to_i
   end
 end
-
-private
 
 class SignalDecoder
   SIGNAL_TO_NUMBER = {
@@ -29,7 +25,7 @@ class SignalDecoder
     'abdefg' => 6,
     'acf' => 7,
     'abcdefg' => 8,
-    'abcdfg' => 9,
+    'abcdfg' => 9
   }.freeze
 
   def initialize(signals, display)
@@ -57,16 +53,20 @@ class SignalDecoder
     @corrected_segment_map ||=
       segment_occurrences.each_with_object({}) do |(segment, count), memo|
         memo[segment] = case count
-          when 4 then 'e'
-          when 6 then 'b'
-          when 9 then 'f'
-          when 7
-            known_signals[4].include?(segment) ? 'd' : 'g'
-          when 8
-            [known_signals[7] ,known_signals[1]]
-            .reduce(&:-)
-            .first == segment ? 'a' : 'c'
-        end
+                        when 4 then 'e'
+                        when 6 then 'b'
+                        when 9 then 'f'
+                        when 7
+                          known_signals[4].include?(segment) ? 'd' : 'g'
+                        when 8
+                          if [known_signals[7], known_signals[1]]
+                             .reduce(&:-)
+                             .first == segment
+                            'a'
+                          else
+                            'c'
+                          end
+                        end
       end
   end
 

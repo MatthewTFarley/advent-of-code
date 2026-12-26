@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   invalid_brackets.sum { |invalid_bracket| INVALID_POINT_MAP[invalid_bracket] }
 end
@@ -15,8 +13,6 @@ def part_two
     end
   end.sort.then { |scores| scores[scores.length / 2] }
 end
-
-private
 
 def invalid_brackets
   @invalid_brackets ||=
@@ -58,29 +54,28 @@ BRACKET_PAIR = {
   '(' => ')',
   '[' => ']',
   '{' => '}',
-  '<' => '>',
+  '<' => '>'
 }.freeze
 
 INVALID_POINT_MAP = {
   ')' => 3,
   ']' => 57,
   '}' => 1197,
-  '>' => 25137,
+  '>' => 25_137
 }.freeze
 
 AUTOCOMPLETE_POINT_MAP = {
   ')' => 1,
   ']' => 2,
   '}' => 3,
-  '>' => 4,
+  '>' => 4
 }.freeze
-
 
 class Input
   class << self
     def rows
       @@rows ||= IO.readlines(INPUT_PATH, chomp: true)
-      .map { |row| row.split('') }
+                   .map { |row| row.split('') }
     end
   end
 end

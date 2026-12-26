@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   Program.new(boot_code).execute.first
 end
@@ -9,8 +7,6 @@ end
 def part_two
   Program.new(boot_code).repair
 end
-
-private
 
 def boot_code
   @boot_code ||= IO.readlines(INPUT_PATH, chomp: true)
@@ -22,7 +18,7 @@ class Program
   REPAIR_MAP = {
     'nop' => 'jmp',
     'jmp' => 'nop'
-  }
+  }.freeze
 
   attr_reader :boot_code
   attr_accessor :seen_instruction
@@ -39,7 +35,7 @@ class Program
     infinite_loop = false
     next_instruction = repaired_instruction if next_instruction.id == repaired_instruction&.id
 
-    while next_instruction do
+    while next_instruction
       next_instruction = repaired_instruction if next_instruction.id == repaired_instruction&.id
 
       if seen_instructions.include? next_instruction.id
@@ -58,7 +54,7 @@ class Program
       when 'jmp'
         cursor = cursor.public_send(next_instruction.sign, next_instruction.value)
       else
-        raise InvalidOperationError.new next_instruction
+        raise InvalidOperationError, next_instruction
       end
       next_instruction = instructions_index[cursor]
     end
@@ -68,16 +64,17 @@ class Program
 
   def repair
     instructions_index
-    .select { |id, instruction| %w('nop jmp).include? instruction.operation }
-    .reduce do |memo, (id, instruction)|
-      repaired_instruction = instruction.dup.tap do |instr|
-        instr.operation = REPAIR_MAP[instr.operation]
-      end
+      .select { |_id, instruction| %w['nop jmp].include? instruction.operation }
+      .reduce do |memo, (_id, instruction)|
+        repaired_instruction = instruction.dup.tap do |instr|
+          instr.operation = REPAIR_MAP[instr.operation]
+        end
 
-      acc, infinite_loop = execute(repaired_instruction)
-      break acc if !infinite_loop
-      memo
-    end
+        acc, infinite_loop = execute(repaired_instruction)
+        break acc unless infinite_loop
+
+        memo
+      end
   end
 
   def instructions_index

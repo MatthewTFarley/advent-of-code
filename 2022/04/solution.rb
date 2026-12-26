@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   range_pairs.count do |(range1, range2)|
     range1.cover?(range2) || range2.cover?(range1)
@@ -13,8 +11,6 @@ def part_two
     range1.overlap?(range2)
   end
 end
-
-private
 
 def range_pairs
   input.map do |range_pairs|

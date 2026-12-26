@@ -1,33 +1,28 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   BasinFinder.new
-    .low_points
-    .map(&:num)
-    .map(&:next)
-    .sum
+             .low_points
+             .map(&:num)
+             .map(&:next)
+             .sum
 end
 
 def part_two
   BasinFinder.new
-    .three_largest
-    .map(&:count)
-    .reduce(1, &:*)
+             .three_largest
+             .map(&:count)
+             .reduce(1, &:*)
 end
-
-private
 
 class Point
   attr_reader :num, :x, :y
 
-  def initialize (num, x, y)
+  def initialize(num, x, y)
     @num = num
     @x = x
     @y = y
   end
-
 
   def low_point?
     @low_point ||= adjacent.all? { |adj| adj.nil? || adj.num > num }
@@ -74,13 +69,13 @@ class BasinFinder
   attr_reader :basins
 
   def initialize
-    @basins = low_points.map { |point, basin| Basin.new(point) }
+    @basins = low_points.map { |point, _basin| Basin.new(point) }
   end
 
   def low_points
     @low_points ||=
-      Input.grid.each.with_index.each_with_object([]) do |(row, y), lows|
-        row.each_with_index do |point, x|
+      Input.grid.each.with_index.each_with_object([]) do |(row, _y), lows|
+        row.each_with_index do |point, _x|
           lows << point if point.low_point?
         end
       end
@@ -112,7 +107,7 @@ class Input
     def grid
       @@grid ||=
         IO.readlines(INPUT_PATH, chomp: true)
-        .map.with_index do |row, y|
+          .map.with_index do |row, y|
           row.split('').map.with_index do |num, x|
             Point.new(num.to_i, x, y)
           end

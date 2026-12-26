@@ -1,30 +1,25 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   XmasDecryption.new.target
 end
 
 def part_two
   XmasDecryption.new.decrypt
-
 end
-
-private
 
 class XmasDecryption
   OFFSET = 25
 
   def decrypt
-    for starting in 0..input.length - 2 do
-      for ending in starting + 1..input.length.pred do
+    (0..input.length - 2).each do |starting|
+      (starting + 1..input.length.pred).each do |ending|
         numbers = input[starting..ending]
         return numbers.min + numbers.max if numbers.sum == target
       end
     end
 
-    raise DecryptionError.new "Unable to decrypt."
+    raise DecryptionError, 'Unable to decrypt.'
   end
 
   def target

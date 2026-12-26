@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   light_count(2)
 end
@@ -10,8 +8,6 @@ def part_two
   light_count(50)
 end
 
-private
-
 def light_count(n)
   enhance(n).sum { |row| row.count { |pixel| pixel == '1' } }
 end
@@ -19,15 +15,15 @@ end
 def enhance(n = 1)
   light_or_dark = '0'
 
-  n.times.reduce(Input.image) do |image, iter|
+  n.times.reduce(Input.image) do |image, _iter|
     new_image = image.map.with_index do |row, y|
       row.map.with_index do |_, x|
         index = ADJACENT.map do |x1, y1|
           # When accessing a pixel outside the represented image
           if (x.zero? && x1.negative?) ||
-            (x == row.length - 1 && x1.positive?) ||
-            (y.zero? && y1.negative?) ||
-            (y == image.length - 1 && y1.positive?)
+             (x == row.length - 1 && x1.positive?) ||
+             (y.zero? && y1.negative?) ||
+             (y == image.length - 1 && y1.positive?)
             light_or_dark
           else # Access the adjacent pixel
             image[y + y1][x + x1]
@@ -49,20 +45,20 @@ end
 
 INVERT_LIGHT_DARK = {
   '0' => '1',
-  '1' => '0',
-}
+  '1' => '0'
+}.freeze
 
 ADJACENT = [
-  [-1, -1], [0, -1], [ 1, -1],
-  [-1,  0], [0,  0], [ 1,  0],
-  [-1,  1], [0,  1], [ 1,  1],
+  [-1, -1], [0, -1], [1, -1],
+  [-1,  0], [0,  0], [1,  0],
+  [-1,  1], [0,  1], [1,  1]
 ].freeze
 
 module Input
   class << self
     def algorithm
       @@algorithm ||= IO.readlines(INPUT_PATH, chomp: true)
-        .first.chars.map { |pixel| pixel == '#' ? '1' : '0' }.join
+                        .first.chars.map { |pixel| pixel == '#' ? '1' : '0' }.join
     end
 
     def image

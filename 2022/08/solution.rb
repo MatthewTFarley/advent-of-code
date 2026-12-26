@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
-  forest.to_s.tr("\n", "").chars.count { |el| el == 'T' }
+  forest.to_s.tr("\n", '').chars.count { |el| el == 'T' }
   # puts '-' * 10
   # puts expected
   # puts '-' * 10
@@ -23,7 +21,7 @@ def part_two
       right = raw_forest[x][y.next...]
       bottom = raw_forest_t[y][x.next..]
       left = raw_forest[x][0...y].reverse
-      if x == 0 && y == 1
+      if x.zero? && y == 1
         pp [
           raw_forest_t[y][x],
           top,
@@ -32,19 +30,18 @@ def part_two
           left
         ]
       end
-      [[top, 'top'],[right,'right'],[bottom, 'bottom'],[left, 'left']].map do |(row, dir)|
+      [[top, 'top'], [right, 'right'], [bottom, 'bottom'], [left, 'left']].map do |(row, dir)|
         # if row.empty?
         #   ["#{y},#{x}", cell, 0, dir]
         # else
         #   ["#{y},#{x}", cell, row.take_while { |tree| tree < cell }.count.next, dir]
         # end
 
-        {[y,x,dir] => if row.empty?
-          0
-        else
-          row.take_while { |tree| tree < cell }.count.next
-        end
-      }
+        { [y, x, dir] => if row.empty?
+                           0
+                         else
+                           row.take_while { |tree| tree < cell }.count.next
+                         end }
       end
       # if x == 2 && y == 2
       #   pp top
@@ -68,21 +65,17 @@ end
 # 71349
 # 32290
 
-
-
 def raw_forest_t
   @raw_forest_t ||= raw_forest.transpose
 end
 
-private
-
 def expected
   <<~HEREDOC
-  TTTTT
-  TTTFT
-  TTFTT
-  TFTFT
-  TTTTT
+    TTTTT
+    TTTFT
+    TTFTT
+    TFTFT
+    TTTTT
   HEREDOC
 end
 
@@ -103,7 +96,7 @@ class Forest
 
   def to_s
     value.map do |row|
-      row.map { |cell| cell.to_s }.join
+      row.map(&:to_s).join
     end.join("\n")
   end
 end
@@ -127,9 +120,7 @@ class Tree
 
   def visible?
     @visible ||= begin
-      if first_or_last?
-        return true
-      end
+      return true if first_or_last?
 
       # if value == 1
       #   pp [x, y]
@@ -176,7 +167,7 @@ class Tree
   end
 
   def neighbors
-    {top: top, right: right, bottom: bottom, left: left}
+    { top: top, right: right, bottom: bottom, left: left }
   end
 
   def to_s

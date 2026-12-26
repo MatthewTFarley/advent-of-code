@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_two
   lines.slice(1..).each.with_index(1) do |line, line_number|
     slopes_to_tree_counts.each do |slope, tree_count|
@@ -16,8 +14,6 @@ def part_two
 
   slopes_to_tree_counts.values.reduce(1, :*)
 end
-
-private
 
 def lines
   @lines ||= IO.readlines(INPUT_PATH, chomp: true)

@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   get_count_for(80)
 end
@@ -10,14 +8,12 @@ def part_two
   get_count_for(256)
 end
 
-private
-
 def get_count_for(iterations)
   input
-  .tally
-  .then { |fish_counts| handle_iteration(fish_counts, iterations) }
-  .values
-  .sum
+    .tally
+    .then { |fish_counts| handle_iteration(fish_counts, iterations) }
+    .values
+    .sum
 end
 
 def handle_iteration(fish_counts, iterations)
@@ -31,7 +27,7 @@ def handle_iteration(fish_counts, iterations)
       new_fish_counts[timer - 1] += count
     end
   end
-  .then { |new_fish_counts| handle_iteration(new_fish_counts, iterations - 1) }
+             .then { |new_fish_counts| handle_iteration(new_fish_counts, iterations - 1) }
 end
 
 def input

@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   locate_danger_areas do |x1, x2, y1, y2|
     x1 != x2 && y1 != y2
@@ -12,11 +10,10 @@ def part_two
   locate_danger_areas
 end
 
-private
-
 def locate_danger_areas
   start_end.each do |(x1, y1), (x2, y2)|
     next if block_given? && yield(x1, x2, y1, y2)
+
     x_range = get_range(x1, x2, y1, y2)
     y_range = get_range(y1, y2, x1, x2)
     x_range.zip(y_range).each { |x, y| grid[y][x] += 1 }
@@ -37,11 +34,11 @@ end
 def grid
   @grid ||= begin
     raw_input
-    .scan(/\d+/)
-    .max { |str1, str2| str1.to_i <=> str2.to_i }
-    .to_i
-    .next
-    .then { |max| max.times.map { max.times.map { 0 } } }
+      .scan(/\d+/)
+      .max { |str1, str2| str1.to_i <=> str2.to_i }
+      .to_i
+      .next
+      .then { |max| max.times.map { max.times.map { 0 } } }
   end
 end
 

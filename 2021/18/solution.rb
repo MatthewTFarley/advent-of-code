@@ -1,14 +1,8 @@
 # frozen_string_literal: true
 
-public
+def part_one; end
 
-def part_one
-end
-
-def part_two
-end
-
-private
+def part_two; end
 
 module Input
   class << self

@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   difference(10)
 end
@@ -9,8 +7,6 @@ end
 def part_two
   difference(40)
 end
-
-private
 
 def difference(n)
   Inserter.new.then do |i|
@@ -39,12 +35,12 @@ class Inserter
     self.pair_counts =
       pairs.each_with_object(pair_counts.dup) do |(pair, target), new_pair_counts|
         match_count = pair_counts[pair]
-        if match_count.nonzero?
-          new_pair_counts[pair] -= match_count
-          left, right = pair.split('')
-          [[left, target], [target, right]].each do |l, r|
-            new_pair_counts[[l, r].join] += match_count
-          end
+        next unless match_count.nonzero?
+
+        new_pair_counts[pair] -= match_count
+        left, right = pair.split('')
+        [[left, target], [target, right]].each do |l, r|
+          new_pair_counts[[l, r].join] += match_count
         end
       end
   end
@@ -56,7 +52,7 @@ class Inserter
         pair.split('').each { |letter| memo[letter] += count }
       end
       .tap { |hash| first_last.each { |letter| hash[letter] += 1 } }
-      .tap { |hash| hash.each { |k, v| hash[k] /= 2 } }
+      .tap { |hash| hash.each_key { |k| hash[k] /= 2 } }
   end
 
   private
@@ -67,7 +63,7 @@ end
 module Input
   class << self
     def template
-        @@template ||= IO.readlines(INPUT_PATH, chomp: true).first
+      @@template ||= IO.readlines(INPUT_PATH, chomp: true).first
     end
 
     def pairs
@@ -76,7 +72,7 @@ module Input
         .read(INPUT_PATH)
         .then { |file| file.scan(/(\w\w) -> (\w)/) }
         .each_with_object({}) { |(pair, target), memo| memo[pair] = target }
-        .sort_by { |k, v| k }
+        .sort_by { |k, _v| k }
     end
   end
 end

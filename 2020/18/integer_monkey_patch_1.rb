@@ -1,14 +1,10 @@
-# frozen_string_literal: trueclass Integer
-
-public
+# frozen_string_literal: true
 
 class Integer
   def /(other)
     self + other
   end
 end
-
-private
 
 def file
   @file ||= File.read(INPUT_PATH).gsub('+', '/')

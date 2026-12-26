@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 # Reads the input from stdin, runs one part of a solution, and prints its answer.
 # Anything the solution prints goes to stderr.
 
@@ -7,7 +9,8 @@ $LOAD_PATH.unshift(__dir__)
 INPUT_PATH = ENV.fetch('AOC_INPUT')
 
 part, solution = ARGV
-stdout, $stdout = $stdout, $stderr
+stdout = $stdout
+$stdout = $stderr
 
 require File.expand_path(solution)
 name = { '1' => :part_one, '2' => :part_two }.fetch(part)

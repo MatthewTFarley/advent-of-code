@@ -4,18 +4,13 @@ require 'json'
 
 # 1324537 too low
 
-public
-
 def part_one
   explore_dir.values.sum do |dirsize|
-    dirsize <= 100000 ? dirsize : 0
+    dirsize <= 100_000 ? dirsize : 0
   end
 end
 
-def part_two
-end
-
-private
+def part_two; end
 
 def explore_dir(parent = '/', current = filesystem['/'], dirsizes = Hash.new(0))
   dirsizes.tap do
@@ -47,18 +42,21 @@ def filesystem
             dirstack.pop
           else
             dirstack.push(dir)
-            dirstack.reduce(hash) { |h, d| h[d] ||= {}; h[d] }
+            dirstack.reduce(hash) do |h, d|
+              h[d] ||= {}
+              h[d]
+            end
           end
         when 'ls'
-          cwd = dirstack.last
+          dirstack.last
           contents = input[i.next..].take_while { |line| line[0] != '$' }
           contents.each do |content|
             size_or_dir, name = content.split(' ')
-            if size_or_dir === 'dir'
-              hash.dig(*dirstack)[name] ||= {}
-            else
-              hash.dig(*dirstack)[name] ||= size_or_dir.to_i
-            end
+            hash.dig(*dirstack)[name] ||= if size_or_dir === 'dir'
+                                            {}
+                                          else
+                                            size_or_dir.to_i
+                                          end
           end
         end
       end

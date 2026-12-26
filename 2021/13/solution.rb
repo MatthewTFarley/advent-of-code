@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   Paper.new.fold!(1).dots
 end
@@ -10,13 +8,11 @@ def part_two
   Paper.new.fold!.pretty.join("\n")
 end
 
-private
-
 class Paper
   attr_reader :coords, :instructions
   attr_accessor :grid
-  alias_method :c, :coords
-  alias_method :i, :instructions
+  alias c coords
+  alias i instructions
 
   def initialize
     @coords = Input.coords
@@ -43,20 +39,22 @@ class Paper
 
   def fold_x!(num)
     trans = grid.transpose
-    left, right = [trans.slice(0...num), trans.slice(num.next..)]
-    self.grid = left.reverse.zip(right).map.with_index do |(l_row, r_row), i|
+    left = trans.slice(0...num)
+    right = trans.slice(num.next..)
+    self.grid = left.reverse.zip(right).map.with_index do |(l_row, r_row), _i|
       l_row.zip(r_row).map do |l, r|
-        [l,r].include?('#') ? "#" : '.'
+        [l, r].include?('#') ? '#' : '.'
       end
     end.transpose
     self
   end
 
   def fold_y!(num)
-    top, bottom = [grid.slice(0...num), grid.slice(num.next..)]
-    self.grid = bottom.reverse.zip(top).map.with_index do |(b_row, t_row), i|
+    top = grid.slice(0...num)
+    bottom = grid.slice(num.next..)
+    self.grid = bottom.reverse.zip(top).map.with_index do |(b_row, t_row), _i|
       b_row.zip(t_row).map do |b, t|
-        [b,t].include?('#') ? "#" : '.'
+        [b, t].include?('#') ? '#' : '.'
       end
     end
     self
@@ -85,9 +83,9 @@ class Paper
   end
 
   def build_grid!
-    max_y.times.map.with_index do |row, y|
-      max_x.times.map.with_index do |cell, x|
-        coords_index[[x,y]] ? '#' : '.'
+    max_y.times.map.with_index do |_row, y|
+      max_x.times.map.with_index do |_cell, x|
+        coords_index[[x, y]] ? '#' : '.'
       end
     end
   end
@@ -96,19 +94,19 @@ end
 module Input
   class << self
     def coords
-        IO.read(INPUT_PATH)
+      IO.read(INPUT_PATH)
         .split("\n\n")
         .first.split("\n")
         .map { |c| c.split(',').map(&:to_i) }
     end
 
     def instructions
-        IO.read(INPUT_PATH)
+      IO.read(INPUT_PATH)
         .split("\n\n")[1]
         .split("\n")
         .flat_map do |c|
           c.scan(/(\w)=(\d+)/)
-          .map { |a, b| [a, b.to_i] }
+           .map { |a, b| [a, b.to_i] }
         end
     end
   end

@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   get_final_occupied_seat_count_for(Grid.new(lines))
 end
@@ -10,11 +8,12 @@ def part_two
   get_final_occupied_seat_count_for(Grid.new(lines, 4, Float::INFINITY))
 end
 
-private
-
 def get_final_occupied_seat_count_for(grid)
   next_grid = grid.next
-  grid, next_grid = next_grid, next_grid.next until grid == next_grid
+  until grid == next_grid
+    grid = next_grid
+    next_grid = next_grid.next
+  end
   grid.occupied_seat_count
 end
 
@@ -32,7 +31,7 @@ class Grid
   DIRECTIONS = [
     [-1, -1], [-1, +0], [-1, +1],
     [+0, -1],           [+0, +1],
-    [+1, -1], [+1, +0], [+1, +1],
+    [+1, -1], [+1, +0], [+1, +1]
   ].map(&:freeze).freeze
 
   attr_reader :lines, :occupied_seat_limit, :occupied_seat_distance
@@ -62,12 +61,12 @@ class Grid
     Grid.new(next_lines, occupied_seat_limit, occupied_seat_distance)
   end
 
-  def ==(other_grid)
-    !(self != other_grid)
+  def ==(other)
+    !(self != other) # rubocop:disable Style/InverseMethods -- self == other would recurse
   end
 
-  def !=(other_grid)
-    spaces.zip(other_grid.spaces).any? { |space_a, space_b| space_a != space_b }
+  def !=(other)
+    spaces.zip(other.spaces).any? { |space_a, space_b| space_a != space_b }
   end
 
   def spaces
@@ -99,8 +98,8 @@ class Space
     @grid = grid
   end
 
-  def !=(other_space)
-    state != other_space.state || x != other_space.x || y != other_space.y
+  def !=(other)
+    state != other.state || x != other.x || y != other.y
   end
 
   def sit_or_vacate!
@@ -144,7 +143,7 @@ class Space
   end
 
   def all_nearest_visible_seats_vacant?
-    !nearest_visible_seats.any?(&:occupied?)
+    nearest_visible_seats.none?(&:occupied?)
   end
 
   def vacate?
@@ -161,9 +160,12 @@ class Space
 
   def nearest_visible_seat
     lambda do |(x_dir, y_dir)|
-      space, distance, next_x, next_y = nil, 0, x, y
+      space = nil
+      distance = 0
+      next_x = x
+      next_y = y
 
-      until distance == grid.occupied_seat_distance do
+      until distance == grid.occupied_seat_distance
         distance = distance.next
         next_x += x_dir
         next_y += y_dir
@@ -179,10 +181,10 @@ class Space
 
   def validate(state)
     state.tap do
-      raise Grid::InvalidStateError.new(
-        "Invalid state #{state.inspect} provided for space (#{x},#{y}). " \
-        "Valid states are #{Grid::SPACE_STATES.values.map(&:inspect).join(', ')}."
-      ) unless Grid::SPACE_STATES.values.include?(state)
+      unless Grid::SPACE_STATES.values.include?(state)
+        raise Grid::InvalidStateError, "Invalid state #{state.inspect} provided for space (#{x},#{y}). " \
+          "Valid states are #{Grid::SPACE_STATES.values.map(&:inspect).join(', ')}."
+      end
     end
   end
 end

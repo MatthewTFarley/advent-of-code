@@ -1,32 +1,28 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   process(20, 3)
 end
 
 def part_two
-  process(10000, nil)
+  process(10_000, nil)
 end
-
-private
 
 def process(round_count, worry_decrement = nil)
   MonkeyProcessor.new(input, worry_decrement).then do |monkey_processor|
     round_count.times { monkey_processor.process }
     monkey_processor
-    .monkeys
-    .sort_by(&:inspect_count)
-    .slice(-2..)
-    .reduce(1) { |acc, monkey| acc * monkey.inspect_count }
+      .monkeys
+      .sort_by(&:inspect_count)
+      .slice(-2..)
+      .reduce(1) { |acc, monkey| acc * monkey.inspect_count }
   end
 end
 
 class MonkeyProcessor
   attr_reader :monkeys, :worry_decrementer
 
-  def initialize(input, worry_decrement = nil)
+  def initialize(_input, worry_decrement = nil)
     @monkeys = parse_input
     @worry_decrementer = begin
       devisor = worry_decrement || monkeys.map(&:divisor).reduce(1, &:*)
@@ -52,13 +48,13 @@ class MonkeyProcessor
       groups = input.split("\n\n")
       groups.map do |group|
         group.split("\n").map.with_index do |line, index|
-            case index
-            when 0 then line.scan(/\d+/).first.to_i
-            when 1 then line.scan(/\d+/).map(&:to_i)
-            when 2 then line.split('= ').last.gsub('old', 'item')
-            when 3,4,5 then line.scan(/\d+/).first.to_i
-            else raise StandardError.new('Invalid input format')
-            end
+          case index
+          when 0 then line.scan(/\d+/).first.to_i
+          when 1 then line.scan(/\d+/).map(&:to_i)
+          when 2 then line.split('= ').last.gsub('old', 'item')
+          when 3, 4, 5 then line.scan(/\d+/).first.to_i
+          else raise StandardError, 'Invalid input format'
+          end
         end.then { |props| Monkey.new(*props) }
       end
     end
@@ -81,11 +77,11 @@ class Monkey
   def inspect_next_item(worry_decrementer, &block)
     self.inspect_count = inspect_count.next
     items
-    .shift
-    .then { |item| eval(operation) }
-    .then { |applied| worry_decrementer.call(applied) }
-    .then { |decreased| [decreased.remainder(divisor).zero? ? a : b, decreased] }
-    .then &block
+      .shift
+      .then { |item| eval(operation) } # rubocop:disable Lint/UnusedBlockArgument -- eval uses item
+      .then { |applied| worry_decrementer.call(applied) }
+      .then { |decreased| [decreased.remainder(divisor).zero? ? a : b, decreased] }
+      .then(&block)
   end
 
   private

@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   product_of_combination(2)
 end
@@ -9,8 +7,6 @@ end
 def part_two
   product_of_combination(3)
 end
-
-private
 
 def product_of_combination(combo_size)
   File

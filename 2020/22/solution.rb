@@ -1,11 +1,13 @@
+# frozen_string_literal: true
+
 # 2020 Day 22
 # https://adventofcode.com/2020/day/22
 require 'helpers'
 
-def part_one(input)
+def part_one(_input)
   nil
 end
 
-def part_two(input)
+def part_two(_input)
   nil
 end

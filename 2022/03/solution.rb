@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-public
-
 def part_one
   compartment_pairs.sum do |compartment_pair|
     priority_of(first_intersected_item_in(compartment_pair))
@@ -15,8 +13,6 @@ def part_two
 end
 
 PRIORITY = [*'a'..'z', *'A'..'Z'].zip(1..52).to_h.freeze
-
-private
 
 def compartment_pairs
   input.map { |rucksack| in_halves(rucksack) }
